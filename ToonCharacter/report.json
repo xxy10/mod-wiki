@@ -1,0 +1,144 @@
+{
+  "mmtr": {
+    "unchanged": false,
+    "source": "F:\\liangyh\\黑丝材质-26-12-04\\STM\\MaterialShader\\Variation\\MKCustomStocking.mmtr.240906211",
+    "source_sha256": "6b2d7f73d57f81eb9ae602a58d397dba64ef88b1ad2c8535f5059dc9faaf1cca",
+    "sha256": "ca867396c4cb18f2cb3af586981a4e4d0095787f026e1cff0948c0bfc0e664a7",
+    "size": 26366380,
+    "changed_shaders": [
+      {
+        "index": 2,
+        "old_size": 86204,
+        "new_size": 86432,
+        "old_offset": 1436312,
+        "new_offset": 1436312,
+        "sha256": "ad8b6446b4cadb1886846586cf49554522992f7f2afbc48a741cdb07d929f349",
+        "interface_chunk_differences": [],
+        "expert_override": false,
+        "dxc_disassembly_ok": true,
+        "reflection_differences": []
+      },
+      {
+        "index": 204,
+        "old_size": 86964,
+        "new_size": 87192,
+        "old_offset": 7267124,
+        "new_offset": 7267352,
+        "sha256": "1bbf220d8c601043679a15132494e15e558d28ff28f6479d39c344f44dfb6f19",
+        "interface_chunk_differences": [],
+        "expert_override": false,
+        "dxc_disassembly_ok": true,
+        "reflection_differences": []
+      },
+      {
+        "index": 410,
+        "old_size": 87152,
+        "new_size": 87380,
+        "old_offset": 13599488,
+        "new_offset": 13599944,
+        "sha256": "5abd581b0601634bd5f985486a6df47bfc7d66a0f164b128853870a3f5a5911a",
+        "interface_chunk_differences": [],
+        "expert_override": false,
+        "dxc_disassembly_ok": true,
+        "reflection_differences": []
+      },
+      {
+        "index": 610,
+        "old_size": 87516,
+        "new_size": 87744,
+        "old_offset": 19523776,
+        "new_offset": 19524460,
+        "sha256": "d6274fe7b81edbe28692ff0af259df5d1f9cc7ea1fed3b7d40393d2b67ca1017",
+        "interface_chunk_differences": [],
+        "expert_override": false,
+        "dxc_disassembly_ok": true,
+        "reflection_differences": []
+      },
+      {
+        "index": 710,
+        "old_size": 88152,
+        "new_size": 88376,
+        "old_offset": 22793540,
+        "new_offset": 22794452,
+        "sha256": "f85d118711baec17d394d3df9d9397b51f57e0522844ead8ac76d22277c77891",
+        "interface_chunk_differences": [],
+        "expert_override": false,
+        "dxc_disassembly_ok": true,
+        "reflection_differences": []
+      }
+    ],
+    "renames": [],
+    "redirects": [],
+    "metadata_edits": [],
+    "reparse_valid": true,
+    "runtime_tested": false,
+    "limitations": [
+      "Unknown metadata preserved; only known shader references relocated.",
+      "DXIL IR is not original HLSL. Resource tables are not regenerated.",
+      "Internal DXBC checksum/DXIL validation is not implemented by the rebuilder."
+    ]
+  },
+  "mdf": {
+    "source": "F:\\liangyh\\黑丝材质-26-12-04\\STM\\Art\\Model\\Character\\ch03\\060\\000\\2\\ch03_060_0002.mdf2.45",
+    "source_sha256": "b5411ad595a01088b175e3d5b08777fedfb9f86b9337016501fbc831702cb3c9",
+    "sha256": "0aabd50813d75c988d88411f80129aaee733de4a729f18d4b1e472d35b171be1",
+    "size": 15884,
+    "byte_ranges": [
+      {
+        "offset": 100,
+        "size": 8
+      },
+      {
+        "offset": 14952,
+        "size": 4
+      },
+      {
+        "offset": 15748,
+        "size": 4
+      },
+      {
+        "offset": 15764,
+        "size": 4
+      },
+      {
+        "offset": 15784,
+        "size": 100
+      }
+    ],
+    "changes": [
+      {
+        "kind": "property",
+        "material_index": 0,
+        "name": "UseLightingLimit",
+        "values": [
+          1.0
+        ]
+      },
+      {
+        "kind": "property",
+        "material_index": 0,
+        "name": "LightMinLimit",
+        "values": [
+          0.550000011920929
+        ]
+      },
+      {
+        "kind": "property",
+        "material_index": 0,
+        "name": "RoughnessParam",
+        "values": [
+          0.8999999761581421
+        ]
+      },
+      {
+        "kind": "master",
+        "material_index": 0,
+        "old": "MaterialShader/Variation/MKCustomStocking.mmtr",
+        "path": "MaterialShader/Variation/ToonCharacter.mmtr"
+      }
+    ],
+    "byte_length_unchanged": false,
+    "unknown_bytes_preserved": true,
+    "reparse_valid": true
+  }
+}
