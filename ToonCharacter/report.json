@@ -3,16 +3,40 @@
     "unchanged": false,
     "source": "F:\\liangyh\\黑丝材质-26-12-04\\STM\\MaterialShader\\Variation\\MKCustomStocking.mmtr.240906211",
     "source_sha256": "6b2d7f73d57f81eb9ae602a58d397dba64ef88b1ad2c8535f5059dc9faaf1cca",
-    "sha256": "ca867396c4cb18f2cb3af586981a4e4d0095787f026e1cff0948c0bfc0e664a7",
-    "size": 26366380,
+    "sha256": "77290575cb17021e5a1fe3fd37ebb2047e5aa53457b01073c11c3d988598ff55",
+    "size": 26367536,
     "changed_shaders": [
+      {
+        "index": 1,
+        "old_size": 66256,
+        "new_size": 66484,
+        "old_offset": 1370048,
+        "new_offset": 1370048,
+        "sha256": "f0200cb3d1ac50c66dbe3cdc8ecee26547143aae62d25d8015073ffb3127780e",
+        "interface_chunk_differences": [],
+        "expert_override": false,
+        "dxc_disassembly_ok": true,
+        "reflection_differences": []
+      },
       {
         "index": 2,
         "old_size": 86204,
         "new_size": 86432,
         "old_offset": 1436312,
-        "new_offset": 1436312,
+        "new_offset": 1436540,
         "sha256": "ad8b6446b4cadb1886846586cf49554522992f7f2afbc48a741cdb07d929f349",
+        "interface_chunk_differences": [],
+        "expert_override": false,
+        "dxc_disassembly_ok": true,
+        "reflection_differences": []
+      },
+      {
+        "index": 203,
+        "old_size": 66472,
+        "new_size": 66704,
+        "old_offset": 7200644,
+        "new_offset": 7201100,
+        "sha256": "8395384f106128d81000275757c3aa8965b546dc8e20fce064ec4d40a54e9191",
         "interface_chunk_differences": [],
         "expert_override": false,
         "dxc_disassembly_ok": true,
@@ -23,8 +47,20 @@
         "old_size": 86964,
         "new_size": 87192,
         "old_offset": 7267124,
-        "new_offset": 7267352,
+        "new_offset": 7267812,
         "sha256": "1bbf220d8c601043679a15132494e15e558d28ff28f6479d39c344f44dfb6f19",
+        "interface_chunk_differences": [],
+        "expert_override": false,
+        "dxc_disassembly_ok": true,
+        "reflection_differences": []
+      },
+      {
+        "index": 409,
+        "old_size": 66568,
+        "new_size": 66800,
+        "old_offset": 13532912,
+        "new_offset": 13533828,
+        "sha256": "dc8309f01e10c6de7e681b63c047d18c1986c6a88e1a57dc8e2bbac5bfa9dd04",
         "interface_chunk_differences": [],
         "expert_override": false,
         "dxc_disassembly_ok": true,
@@ -35,8 +71,20 @@
         "old_size": 87152,
         "new_size": 87380,
         "old_offset": 13599488,
-        "new_offset": 13599944,
+        "new_offset": 13600636,
         "sha256": "5abd581b0601634bd5f985486a6df47bfc7d66a0f164b128853870a3f5a5911a",
+        "interface_chunk_differences": [],
+        "expert_override": false,
+        "dxc_disassembly_ok": true,
+        "reflection_differences": []
+      },
+      {
+        "index": 609,
+        "old_size": 66960,
+        "new_size": 67192,
+        "old_offset": 19456808,
+        "new_offset": 19458184,
+        "sha256": "913a5605785372b6cfdd10640aa9fba1c4e09168b9a2b9da1600b1424ee06949",
         "interface_chunk_differences": [],
         "expert_override": false,
         "dxc_disassembly_ok": true,
@@ -47,8 +95,20 @@
         "old_size": 87516,
         "new_size": 87744,
         "old_offset": 19523776,
-        "new_offset": 19524460,
+        "new_offset": 19525384,
         "sha256": "d6274fe7b81edbe28692ff0af259df5d1f9cc7ea1fed3b7d40393d2b67ca1017",
+        "interface_chunk_differences": [],
+        "expert_override": false,
+        "dxc_disassembly_ok": true,
+        "reflection_differences": []
+      },
+      {
+        "index": 709,
+        "old_size": 67296,
+        "new_size": 67528,
+        "old_offset": 22726236,
+        "new_offset": 22728072,
+        "sha256": "05af4997c20efd22c5e5f59b799dea9bcfffdf372cf110a3f9c92bf904af78ad",
         "interface_chunk_differences": [],
         "expert_override": false,
         "dxc_disassembly_ok": true,
@@ -59,7 +119,7 @@
         "old_size": 88152,
         "new_size": 88376,
         "old_offset": 22793540,
-        "new_offset": 22794452,
+        "new_offset": 22795608,
         "sha256": "f85d118711baec17d394d3df9d9397b51f57e0522844ead8ac76d22277c77891",
         "interface_chunk_differences": [],
         "expert_override": false,
@@ -81,9 +141,17 @@
   "mdf": {
     "source": "F:\\liangyh\\黑丝材质-26-12-04\\STM\\Art\\Model\\Character\\ch03\\060\\000\\2\\ch03_060_0002.mdf2.45",
     "source_sha256": "b5411ad595a01088b175e3d5b08777fedfb9f86b9337016501fbc831702cb3c9",
-    "sha256": "0aabd50813d75c988d88411f80129aaee733de4a729f18d4b1e472d35b171be1",
+    "sha256": "cee77c5716ff1859ace5c2dd93eb3683c6415b131803343da7b87bbcfcbe5295",
     "size": 15884,
     "byte_ranges": [
+      {
+        "offset": 52,
+        "size": 4
+      },
+      {
+        "offset": 56,
+        "size": 4
+      },
       {
         "offset": 100,
         "size": 8
@@ -106,6 +174,19 @@
       }
     ],
     "changes": [
+      {
+        "kind": "flags",
+        "material_index": 0,
+        "flags": [
+          "0x88000099",
+          "0x00000000"
+        ]
+      },
+      {
+        "kind": "shader_type",
+        "material_index": 0,
+        "value": 0
+      },
       {
         "kind": "property",
         "material_index": 0,
