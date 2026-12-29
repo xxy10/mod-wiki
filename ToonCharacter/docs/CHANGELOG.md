@@ -2,6 +2,37 @@
 
 ---
 
+## v3 — 2026-12-29：补丁经典 Forward PS（shader_type=17 真正走的路径）
+
+### 问题
+复查"现在是否能正常显示"时发现 v2 的修复对实际测试的材质不起作用：
+- 实测用的 `ch03_032_0012.mdf2.45`（body/face/hair）仍是 `shader_type=17`，v2 的 `shader_type=0` 只改在 `ch03_060_0002.mdf2.45` 上。
+- 逐 PS 分析（全部 387 个 PS 反汇编 + `material_usage.shader_input_reads`）发现：`shader_type=17` 走的是**经典 Forward 路径**（`ForwardStatic/Skinning`、`DirectForward*`、`A*`、`TS*`、`ATS*`、`OutdoorForward*`，入口 `PS_Forward`），而不是 v1/v2 打补丁的 `GBufferVisibility` / `FowardVisibility`。
+- 原作者的 matcap / 菲涅尔 / `UseLightingLimit` / `LightMinLimit` 逻辑也只在这 40 个经典 Forward PS 里（参数偏移 936–1312、贴图索引 1396/1400/1404 只有它们读）；Visibility PS 读参数只到偏移 928。
+- 对 v2 根因描述的修正：透明不是"FowardVisibility alpha blend"，`PS_Forward` 的 SV_Target0.a 恒为 1.0；尾部 `opacity = AlphaAdjust(×Fresnel) × saturate(BaseAlphaMap.a)` 直接缩放主颜色项，Clip 变体在 opacity 为 0 时 discard → **ALBD alpha 通道是关键**。
+
+### 修改内容
+| 项 | 修改 |
+|---|---|
+| MMTR shader 71–78 / 272–279 / 478–485 / 641–648 / 741–748（40 个 `PS_Forward`） | 最终 SV_Target0 的 RGB 前插入 5 阶亮度分阶（与 v1 相同算法，`LEVELS=5`），alpha 与 SV_Target1 不动 |
+| MMTR 10 个 Visibility PS | 保留 v2 补丁不动 |
+| MDF | **不改**；另建 `_test_variants/A_type17_author_flags`（`shader_type=17` + flags `0x09000099`）和 `_test_variants/B_type0_opaque_gbuffer`（`shader_type=0` + flags `0x88000099`）供实机 A/B |
+| 文档 | 新增 `04_渲染路径与验证结论.md` |
+
+### 验证
+- 40 个新补丁 shader 全部 `dxv: Validation succeeded`；v3 MMTR 中 50 个补丁 shader（10 + 40）逐字节确认存在。
+- 两个测试 MDF 导出后重开，`shader_type` / flags 与预期一致。
+- **未做游戏内验证**；`associated_layout` 校验超过核心 300 秒上限未能完成；ALBD `.tex`（新版逐 mip 压缩格式）alpha 值离线无法读取。
+
+### 文件哈希
+| 文件 | 大小 | SHA256 |
+|---|---|---|
+| `ToonCharacter.mmtr.240906211`（v3） | 26,376,676 | `f1df9bfc405c15612ad505bad3bb98466ad92e201ee107ca0386f3d8ee467119` |
+| `_test_variants/A_type17_author_flags/.../ch03_032_0012.mdf2.45` | 50,006 | `ffcb39636395ed46cfe9a56b74b742e60aa42ab4951bf7e801e321cca8af58de` |
+| `_test_variants/B_type0_opaque_gbuffer/.../ch03_032_0012.mdf2.45` | 50,006 | `6152c9c2d9e734613e63fa69d41c7ad896b1477a8621b3faa62aa3b767d62f6c` |
+
+---
+
 ## v2 — 2026-12-29：修复透明 + 补丁 GBuffer PS
 
 ### 问题

@@ -3,6 +3,8 @@
 日期：2026-12-28
 工具：MMTR-Workbench 0.4.5（MCP stdio）+ DXC 2026_11_26 + 自写 DXIL 编辑/组装脚本
 
+> **后续更新**：本文记录的是 v1。v2 补丁了 GBufferVisibility PS（第 3.3 节"未修改"已过时），v3 又补丁了 `shader_type=17` 真正执行的 40 个经典 Forward PS；渲染路径分析与最终验证状态见 `04_渲染路径与验证结论.md`，改动明细见 `CHANGELOG.md`。
+
 ---
 
 ## 1. 输入与输出
