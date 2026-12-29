@@ -40,11 +40,11 @@ PMX 共 23 个材质、12 张纹理引用（不含作者另附的 `noelle/`、`s
 
 | # | 槽位名 | 当前值（默认） | 改为 | 说明 |
 |---|---|---|---|---|
-| 4 | `NormalRoughnessOcclusionMap` | `MK_MODS/Airi/Public/nrro180.tex` | `systems/rendering/NullNormalRoughnessOcclusion.tex`（方案 A）或 `Art/Dimcirui/Noelle/noelle_body_NRRO.tex`（方案 B） | MMD 无法线图；方案 A 填引擎空 NRRO，靠 `RoughnessParam` 控制；方案 B 自己打包 |
-| 7 | `BaseAlphaMap` | `MK_MODS/Airi/Public/Black_albd.tex` | `Art/Dimcirui/Noelle/noelle_{face,hair,cloth,expr,skirt}_ALBD.tex` | **核心**：Albedo RGB + alpha A；按材质组分别填 |
-| 21 | `Matcap1_Texture` | `MK_MODS/Airi/Matcap/matcap7.tex` | `Art/Dimcirui/Noelle/noelle_{skin,eye,cloth,metal}_MCAP.tex` | MMD sphere map 转 matcap |
-| 23 | `Matcap_Mask` | `systems/rendering/NullWhite.tex` | `Art/Dimcirui/Noelle/noelle_metal_MASK.tex`（可选） | 金属区域 matcap 遮罩；不用金属遮罩就保持 NullWhite |
-| 5 | `EmissiveMap` | `MasterMaterial/Textures/NullBlack_Alpha_MSK4.tex` | `Art/Dimcirui/Noelle/noelle_emissive_EMI.tex`（可选） | 仅神之眼/眼睛高光等发光部分；不需要就保持 NullBlack |
+| 4 | `NormalRoughnessOcclusionMap` | `MK_MODS/Airi/Public/nrro180.tex` | `systems/rendering/NullNormalRoughnessOcclusion.tex`（方案 A）或 `Art/Noelle/noelle_body_NRRO.tex`（方案 B） | MMD 无法线图；方案 A 填引擎空 NRRO，靠 `RoughnessParam` 控制；方案 B 自己打包 |
+| 7 | `BaseAlphaMap` | `MK_MODS/Airi/Public/Black_albd.tex` | `Art/Noelle/noelle_{face,hair,cloth,expr,skirt}_ALBD.tex` | **核心**：Albedo RGB + alpha A；按材质组分别填 |
+| 21 | `Matcap1_Texture` | `MK_MODS/Airi/Matcap/matcap7.tex` | `Art/Noelle/noelle_{skin,eye,cloth,metal}_MCAP.tex` | MMD sphere map 转 matcap |
+| 23 | `Matcap_Mask` | `systems/rendering/NullWhite.tex` | `Art/Noelle/noelle_metal_MASK.tex`（可选） | 金属区域 matcap 遮罩；不用金属遮罩就保持 NullWhite |
+| 5 | `EmissiveMap` | `MasterMaterial/Textures/NullBlack_Alpha_MSK4.tex` | `Art/Noelle/noelle_emissive_EMI.tex`（可选） | 仅神之眼/眼睛高光等发光部分；不需要就保持 NullBlack |
 
 > 只列**需要改动**的槽位。槽位 0/1/2/3/6/8/9/10–17/18/19/20/22 全部保持模板默认值不动（特效/细节层开关均为 0，引擎公共噪声图不动）。默认值详见 `report.json` 或用 `workbench_list kind=textures` 查询。
 
@@ -165,11 +165,11 @@ MMD 的 `sph/` 球体贴图与 matcap 同源，可**直接作为 Matcap1_Texture
 
 ## 6. 文件命名 / 路径约定（荒野 RE Engine）
 
-- 磁盘路径：`natives/STM/Art/Dimcirui/Noelle/<文件名>.tex.<版本号>`
-  - 例：`natives/STM/Art/Dimcirui/Noelle/noelle_face_ALBD.tex.241106027`
+- 磁盘路径：`natives/STM/Art/Noelle/<文件名>.tex.<版本号>`
+  - 例：`natives/STM/Art/Noelle/noelle_face_ALBD.tex.241106027`
   - 版本号可沿用现有 mod 的 `.241106027`（与当前游戏包版本一致）。
 - MDF 中写的路径：相对 `natives/STM/`，**不带数字版本后缀**，例如：
-  - `Art/Dimcirui/Noelle/noelle_face_ALBD.tex`
+  - `Art/Noelle/noelle_face_ALBD.tex`
 - 建议命名：
 
 | 用途 | 建议文件名 |
@@ -193,9 +193,9 @@ MMD 的 `sph/` 球体贴图与 matcap 同源，可**直接作为 Matcap1_Texture
 ```json
 {
   "actions": [
-    {"action":"set_texture","material_index":0,"slot":7,"path":"Art/Dimcirui/Noelle/noelle_face_ALBD.tex"},
+    {"action":"set_texture","material_index":0,"slot":7,"path":"Art/Noelle/noelle_face_ALBD.tex"},
     {"action":"set_texture","material_index":0,"slot":4,"path":"systems/rendering/NullNormalRoughnessOcclusion.tex"},
-    {"action":"set_texture","material_index":0,"slot":21,"path":"Art/Dimcirui/Noelle/noelle_skin_MCAP.tex"}
+    {"action":"set_texture","material_index":0,"slot":21,"path":"Art/Noelle/noelle_skin_MCAP.tex"}
   ]
 }
 ```
@@ -207,7 +207,7 @@ MMD 的 `sph/` 球体贴图与 matcap 同源，可**直接作为 Matcap1_Texture
 
 ## 8. 尚未完成 / 待确认
 
-- 上表是**映射方案**，还没有实际转换 `.tex` 文件、也没把贴图路径写入 MDF（需要你先按第 6 节把 PNG 转成 `.tex` 并放到 `natives/STM/Art/Dimcirui/Noelle/`；或者把转换后的路径发我，我用 MCP 批量写进 MDF）。
+- 上表是**映射方案**，还没有实际转换 `.tex` 文件、也没把贴图路径写入 MDF（需要你先按第 6 节把 PNG 转成 `.tex` 并放到 `natives/STM/Art/Noelle/`；或者把转换后的路径发我，我用 MCP 批量写进 MDF）。
 - 本模型没有法线贴图：走方案 B 生成的 NRRO 通道约定（R/G 法线、B 粗糙度、A 遮蔽）基于槽名 `NormalRoughnessOcclusionMap` 推断，首次进游戏需检查方向/通道是否正确。
 - MMD 表情 morph 在荒野里没有等价机制；`表情.png` 只能作为静态贴图/裁切用。
 - 多材质拆分（一个 MDF 内多个 material index）还未实际建立，需要按你的目标防具 MDF 的材质数量和 mesh 分区来定。

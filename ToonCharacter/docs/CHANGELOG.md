@@ -2,6 +2,33 @@
 
 ---
 
+## v3.1 — 2026-12-29：贴图目录去掉 Dimcirui 层
+
+### 修改内容
+| 项 | 修改前 | 修改后 |
+|---|---|---|
+| 贴图目录 | `STM/Art/Dimcirui/Noelle/*.tex.241106027` | `STM/Art/Noelle/*.tex.241106027`（`git mv`，保留历史；`Dimcirui/` 目录已删除） |
+| MDF 贴图路径（3 个文件 × 6 处：body/face/hair 各 slot 7 BaseAlphaMap、slot 21 Matcap1_Texture） | `Art/Dimcirui/Noelle/noelle_*.tex` | `Art/Noelle/noelle_*.tex` |
+| 文档 02 / CHANGELOG 中的路径 | `Art/Dimcirui/Noelle/` | `Art/Noelle/` |
+
+涉及的 MDF：`STM/Art/Model/Character/ch03/060/000/2/ch03_032_0012.mdf2.45`、`_test_variants/A_type17_author_flags/...`、`_test_variants/B_type0_opaque_gbuffer/...`。`ch03_060_0002.mdf2.45` 不引用这些贴图，未改。
+
+### 方式
+- 没用 Workbench 的 `set_texture` + 导出：它会把新字符串追加进字符串表、旧的 `Dimcirui` 字符串残留为孤儿数据（文件 50,006 → 50,394 字节）。
+- 改为从 git 原版做 **UTF-16LE 原地等长替换**：写入更短的新路径，剩余字节补 0；文件大小不变（50,006），只有 218 字节变化，文件内不再含 `Dimcirui`。
+
+### 验证
+- 三个 MDF 用 Workbench 重开：每个材质 24 个贴图槽，slot 7 / 21 解析为 `Art/Noelle/...`，`STM/Art/Noelle/` 下 5 个 `.tex` 文件都存在；`shader_type` / flags 等其它设置不变。
+
+### 文件哈希（更新后）
+| 文件 | 大小 | SHA256 |
+|---|---|---|
+| `STM/Art/Model/Character/ch03/060/000/2/ch03_032_0012.mdf2.45` | 50,006 | `587d53cbaa48d982d14483b752a5cdbc41c42675925a5fb10d679eacd7012573` |
+| `_test_variants/A_type17_author_flags/.../ch03_032_0012.mdf2.45` | 50,006 | `39aebd812d58d2ad87b451ccb18739dfdfe77e2c4511b5f1dfb9ce413eed1202` |
+| `_test_variants/B_type0_opaque_gbuffer/.../ch03_032_0012.mdf2.45` | 50,006 | `d06bfa62dfda7ab7a598ac2d3d0e68975c771febf274693789d241d04bdf8a83` |
+
+---
+
 ## v3 — 2026-12-29：补丁经典 Forward PS（shader_type=17 真正走的路径）
 
 ### 问题
@@ -106,7 +133,7 @@ GBufferVisibility PS 输出 5 个 MRT（G-buffer 数据），只对 **MRT0**（a
 ToonCharacter/
 ├── STM/MaterialShader/Variation/ToonCharacter.mmtr.240906211  ← MMTR（已补丁）
 ├── STM/Art/Model/Character/ch03/060/000/2/ch03_060_0002.mdf2.45  ← MDF（已改 flags/参数/名）
-├── STM/Art/Dimcirui/Noelle/*.tex  ← 诺艾尔贴图（ALBD/MCAP）
+├── STM/Art/Noelle/*.tex  ← 诺艾尔贴图（ALBD/MCAP）
 ├── STM/Art/Model/Character/ch03/060/000/2/ch03_032_0012.mdf2.45  ← 测试用 MDF
 ├── report.json  ← Workbench 导出报告
 ├── files/  ← 中间产物（每个 shader 的 .ll / _orig.dxbc / _toon.dxbc）
